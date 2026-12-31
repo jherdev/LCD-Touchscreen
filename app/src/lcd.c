@@ -9,6 +9,15 @@
 #include "delay.h"
 
 /*
+ * Set SPI1 Baudrate to LCD Screen speed
+ */
+void LCD_SetBaudrate(void)
+{
+	// Set the baudrate to 48MHz / 4 = 12 MHz clock
+	SPI1->CR1 |= 0x01 << SPI_CR1_BR_Pos;
+}
+
+/*
  * Reset LCD Screen to default setings
  */
 void LCD_Reset(void)
@@ -31,6 +40,8 @@ void LCD_Reset(void)
  */
 void LCD_WR_CMD(uint8_t data)
 {
+	LCD_SetBaudrate();	// sets baudrate to 12MHz for LCD purposes (shared bus w/ Touch)
+
 	// Clear (PC7) Chip Select (CS) - active low
 	GPIOC->BSRR |= GPIO_BSRR_BR_7;
 
@@ -44,6 +55,9 @@ void LCD_WR_CMD(uint8_t data)
 	// make sure TXE is set before continuing // TXE = 1, indicating Tx buffer empty
 	while ((SPI1->SR & SPI_SR_TXE_Msk) == 0);
 
+	// make sure BSY is 0 before releasing Chip Select
+	while ((SPI1->SR & SPI_SR_BSY_Msk) != 0);
+
 	// Set (PC7) Chip Select (CS) - active low // we are done sending command
 	GPIOC->BSRR |= GPIO_BSRR_BS_7;
 }
@@ -53,6 +67,8 @@ void LCD_WR_CMD(uint8_t data)
  */
 void LCD_WR_DATA(uint8_t data)
 {
+	LCD_SetBaudrate();	// sets baudrate to 12MHz for LCD purposes (shared bus w/ Touch)
+
 	// Clear (PC7) Chip Select (CS) - active low
 	GPIOC->BSRR |= GPIO_BSRR_BR_7;
 
@@ -66,6 +82,9 @@ void LCD_WR_DATA(uint8_t data)
 	// make sure TXE is set before continuing // TXE = 1, indicating Tx buffer empty
 	while ((SPI1->SR & SPI_SR_TXE_Msk) == 0);
 
+	// make sure BSY is 0 before releasing Chip Select
+	while ((SPI1->SR & SPI_SR_BSY_Msk) != 0);
+
 	// Set (PC7) Chip Select (CS) - active low // we are done sending command
 	GPIOC->BSRR |= GPIO_BSRR_BS_7;
 }
@@ -75,6 +94,8 @@ void LCD_WR_DATA(uint8_t data)
  */
 void LCD_WR_DATA_16Bit(uint16_t data)
 {
+	LCD_SetBaudrate();	// sets baudrate to 12MHz for LCD purposes (shared bus w/ Touch)
+
 	// Clear (PC7) Chip Select (CS) - active low
 	GPIOC->BSRR |= GPIO_BSRR_BR_7;
 
@@ -93,6 +114,9 @@ void LCD_WR_DATA_16Bit(uint16_t data)
 	//wait until full transmisssion before continuing
 	// make sure TXE is set before continuing // TXE = 1, indicating Tx buffer empty
 	while ((SPI1->SR & SPI_SR_TXE_Msk) == 0);
+
+	// make sure BSY is 0 before releasing Chip Select
+	while ((SPI1->SR & SPI_SR_BSY_Msk) != 0);
 
 	// Set (PC7) Chip Select (CS) - active low // we are done sending command
 	GPIOC->BSRR |= GPIO_BSRR_BS_7;
