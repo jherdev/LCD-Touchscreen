@@ -121,6 +121,7 @@
 /*
  * LCD Functions
  */
+void LCD_SetBaudrate	(void);
 void LCD_Reset			(void);
 void LCD_WR_CMD			(uint8_t data);
 void LCD_WR_DATA		(uint8_t data);

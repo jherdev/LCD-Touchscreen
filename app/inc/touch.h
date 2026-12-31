@@ -19,6 +19,7 @@
 /*
  * 	Touch Screen Functions
  */
+void 		TS_SetBaudrate		(void);
 uint16_t 	TS_SendReceive		(uint8_t tx_byte);
 bool		TouchScreenPressed	(void);
 

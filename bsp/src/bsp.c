@@ -97,14 +97,18 @@ void SystemClock_Config()
  */
 void BSP_SPI1_Init()
 {
-	// SPI_SCK		-> PA5
-	// SPI_MISO		-> PA6
-	// SPI_MOSI		-> PA7
-	// CS Pin		-> PC7 (GPIO)
+	// SCREEN		-> PIN			TOUCH
+	// SPI_SCK		-> PA5			T_CLK
+	// SPI_MISO		-> PA6			T_OUT
+	// SPI_MOSI		-> PA7			T_DIN
+	// CS Pin		-> PC7 (GPIO)	T_CS
 	// Data/Command	-> PC9 (GPIO)
 
-	// Configure PC7 as Chip Select (CS) pin // Configure PC9 as Data/Command (DCX) pin ------------------------------------------------------
-	// Configure PC8 as RESET pin // Configure PC6 as LED Pin --------------------------------------------------------------------------------
+	// GPIO
+	// Configure PC6 as LED Pin
+	// Configure PC7 as Chip Select (CS) pin
+	// Configure PC8 as RESET pin
+	// Configure PC9 as Data/Command (DCX) pin
 
 	// Start GPIOC clock
 	RCC->AHBENR |= RCC_AHBENR_GPIOCEN;					// this seems to be universal first step, can't "clock" changes if clock isn't running
@@ -168,6 +172,10 @@ void BSP_SPI1_Init()
 
 	// Set data size to 8-bit
 	SPI1->CR2 |= 0x07 <<SPI_CR2_DS_Pos;
+
+	// Set FIFO threshold to 1-byte
+	SPI1->CR2 |= SPI_CR2_FRXTH;		// 1: event generated if FIFO is >= 8 bit
+	// 								// 0: event generated if FIFO is >= 16 bit
 
 	// Set as master (SSI must be high), with software managed NSS
 	SPI1->CR1 |= SPI_CR1_MSTR | SPI_CR1_SSI | SPI_CR1_SSM;

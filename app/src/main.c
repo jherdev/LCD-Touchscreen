@@ -16,8 +16,8 @@
 int main()
 {
 	SystemClock_Config();		// calls the clock configuration function
-	BSP_SPI1_Init();			// configure SPI1 for LCD Screen
-	BSP_SPI2_Init();			// configure SPI2 for Touch Screen
+	BSP_SPI1_Init();			// configure SPI1 for LCD and Touch
+	BSP_SPI2_Init();			// configure PB11 GPIO for T_IRQ
 	BSP_Console_Init();			// initialize debug console
 
 	LCD_Reset();				// Reset LCD Screen
